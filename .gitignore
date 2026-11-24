@@ -1,1 +1,5 @@
 .directory
+.env
+*.mp3
+*.wav
+*.bin
