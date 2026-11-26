@@ -4,4 +4,12 @@
 *.mp3
 *.wav
 *.bin
+*.onnx
+*.db
+*.log
+*.json
+*.gguf
 Hestia_app_sim.code-workspace
+build
+CMakeLists.txt
+sdkconfig

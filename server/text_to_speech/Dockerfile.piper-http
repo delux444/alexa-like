@@ -1,0 +1,8 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir "piper-tts[http,alignment]"
+
+CMD ["python3", "-m", "piper.http_server", "-m", "pl_PL-gosia-medium", "--data-dir", "/config", "--host", "0.0.0.0", "--port", "8080"]

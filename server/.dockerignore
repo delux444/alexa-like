@@ -1,0 +1,17 @@
+.venv/
+venv/
+.git/
+.gitignore
+.directory
+
+llm_server/
+speech_to_text/
+
+.env
+compose.yaml
+docker-compose.yml
+
+*.bin
+*.onnx
+*.wav
+.DS_Store
