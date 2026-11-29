@@ -11,5 +11,11 @@
 *.gguf
 Hestia_app_sim.code-workspace
 build
+managed_components
 CMakeLists.txt
 sdkconfig
+dependencies.lock
+idf_component.yml
+.config.users.json.backup
+.config.runtime.json.backup
+settings.js

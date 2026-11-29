@@ -49,15 +49,19 @@ services:
       <<: *gpu-deploy
 
   text-to-speech:
-      build:
-        context: ./text_to_speech
-        dockerfile: Dockerfile.piper-http
-      container_name: piper-http
-      ports: ["${TTS_PIPER_PORT}:8080"]
-      volumes:
-        - ${TTS_PIPER_MODEL_PATH}:/config
-      deploy:
-        <<: *gpu-deploy
+    build:
+      context: ./text_to_speech
+      dockerfile: Dockerfile.piper-http
+    container_name: piper-http
+    ports: ["${TTS_PIPER_PORT}:8080"]
+    volumes:
+      - ${TTS_PIPER_MODEL_PATH}:/config
+    deploy:
+      restart_policy:
+        condition: on-failure
+        delay: 30s
+        max_attempts: 3
+        window: 120s
   
   mqtt-broker:
     image: eclipse-mosquitto:latest
@@ -74,4 +78,15 @@ services:
         max_attempts: 3
         window: 120s
 
-      
+  intent-handler:
+    image: nodered/node-red:latest
+    container_name: nodered
+    ports: ["${INTENT_HANDLER_PORT}:1880"]
+    volumes:
+      - ${INTENT_HANDLER_PATH}:/data
+    deploy:
+      restart_policy:
+        condition: on-failure
+        delay: 30s
+        max_attempts: 3
+        window: 120s
