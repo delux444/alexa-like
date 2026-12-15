@@ -12,6 +12,7 @@
 !server/text_to_speech/pl_PL-gosia-medium.onnx.json
 !server/text_to_speech/voices.json
 
+.devcontainer
 *.gguf
 
 *.csv
@@ -44,7 +45,7 @@ build/
 *.map
 flasher_args.json # Generated in build directory
 sdkconfig.old
-sdkconfig
+# sdkconfig
 
 # ESP-IDF dependencies
 # For older versions or manual component management
