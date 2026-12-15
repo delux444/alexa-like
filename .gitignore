@@ -1,36 +1,25 @@
 .vscode
 .directory
-.env
-*.mp3
-*.wav
+
 *.bin
+!server/speech_to_text/ggml-large-v3-turbo-q8_0.bin
+!server/speech_to_text/ggml-silero-v6.2.0.bin
+
 *.onnx
+!server/text_to_speech/pl_PL-gosia-medium.onnx
+
+*.json
+!server/text_to_speech/pl_PL-gosia-medium.onnx.json
+!server/text_to_speech/voices.json
+
+*.gguf
+
+*.csv
+
 *.db
 *.log
-*.json
-*.gguf
-Hestia_app_sim.code-workspace
-build
-managed_components
-CMakeLists.txt
-sdkconfig
-dependencies.lock
-idf_component.yml
-.config.users.json.backup
-.config.runtime.json.backup
-settings.js
-
-
-
-# kopia z idf
-
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# Directory metadata
-.directory
+*.backup
+# .gguf tracked by lfs
 
 # Temporary files
 *~
@@ -51,7 +40,6 @@ build/
 *.exe # For any host-side utilities compiled on Windows
 
 # ESP-IDF specific build outputs
-*.bin
 *.elf
 *.map
 flasher_args.json # Generated in build directory
