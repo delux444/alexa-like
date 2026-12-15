@@ -1,4 +1,4 @@
-# Hestia – lokalny asystent głosowy
+# Alexa-like – lokalny asystent głosowy
 
 Asystent głosowy w stylu Alexy, który działa w całości w sieci domowej. Satelita z ESP32-S3 nasłuchuje słowa wybudzającego i przesyła nagranie na serwer. Tam mowa jest zamieniana na tekst, rozpoznawana jest intencja, a odpowiedź wraca na głośnik satelity. Dźwięk ani tekst nie trafiają do chmury.
 
