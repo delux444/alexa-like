@@ -37,12 +37,13 @@ services:
     ports: ["${LLM_SERVER_PORT}:8080"]
     volumes:
       - ${LLM_SERVER_MODELS_PATH}:/models
+    
     command: >
       --host 0.0.0.0
       --port 8080
       --threads 8
-      --models-dir /models
       --models-max 1
+      --models-dir /models
       --models-preset /models/models.ini
       --jinja
     deploy:
@@ -84,6 +85,36 @@ services:
     ports: ["${INTENT_HANDLER_PORT}:1880"]
     volumes:
       - ${INTENT_HANDLER_PATH}:/data
+    deploy:
+      restart_policy:
+        condition: on-failure
+        delay: 30s
+        max_attempts: 3
+        window: 120s
+  
+  # Paste this under `services:` in docker-compose.yml (next to the other services).
+  voice-server:
+    build:
+      context: ./voice_server
+    container_name: hestia-server
+    ports: ["${VOICE_SERVER_PORT}:8765"]
+    environment:
+      TZ: Europe/Warsaw
+      # inside the compose network: service name + the container's own port
+      WHISPER_URL: http://speech-to-text:8080/inference
+      LLM_URL: http://llm-server:8080/v1/chat/completions
+      TTS_URL: http://text-to-speech:8080/synthesize
+      MQTT_HOST: mqtt-broker
+      MQTT_PORT: "1883"
+      LLM_MODEL: ${LLM_MODEL}
+      METRICS_FILE: /data/metrics.csv
+    volumes:
+      - ${VOICE_SERVER_DATA_PATH}:/data
+    depends_on:
+      - speech-to-text
+      - llm-server
+      - text-to-speech
+      - mqtt-broker
     deploy:
       restart_policy:
         condition: on-failure

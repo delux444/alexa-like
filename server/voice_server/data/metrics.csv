@@ -1,0 +1,15 @@
+time,satellite,audio_s,stt_s,intent_s,llm_s,first_audio_s,total_s,type,command,argument,text,answer
+2026-12-15T16:04:37,192.168.0.151,4.0,0.323,1.484,2.303,2.66,4.112,chat,none,,co jest stolicą Francji?,Stolicą Francji jest Paryż.
+2026-12-15T16:04:52,192.168.0.151,2.08,0.014,,,,,empty,,,,
+2026-12-15T16:08:42,192.168.0.151,4.77,0.331,1.537,2.583,2.849,4.451,chat,none,,Pierdość.,"Nie rozumiem, co masz na myśli."
+2026-12-15T16:09:01,192.168.0.151,4.86,0.17,1.284,4.704,3.291,6.159,chat,none,,pierdol się,Nie potrafię odpowiadać na tego typu żartobliwe wyrażenia.
+2026-12-15T16:09:18,192.168.0.151,4.1,0.182,1.304,,1.532,2.635,command,light_off,,Wyłącz światło.,Wyłączam światło.
+2026-12-15T16:16:12,192.168.0.151,4.67,0.186,1.392,,1.63,2.907,command,change_channel,3,przełącz kanał na trzeci,Przełączam na kanał 3.
+2026-12-15T16:22:15,192.168.0.151,4.48,0.184,1.211,2.689,2.655,4.084,chat,none,,stolica Niemiec,Stolicą Niemiec jest Berlin.
+2026-12-15T16:33:12,192.168.0.151,3.14,0.022,,,,,empty,,,,
+2026-12-15T16:33:24,192.168.0.151,4.29,0.188,1.223,4.232,2.938,5.643,chat,none,,Tak.,"Dziękuję, jestem Hestia i służę pomocą."
+2026-12-15T16:33:53,192.168.0.151,3.71,0.195,1.303,5.199,3.017,6.697,chat,none,,Teraz mówię co-kolwiek.,"Rozumiem, możesz mówić dalej, a ja będę gotowa do odpowiedzi."
+2026-12-15T16:38:48,192.168.0.151,4.67,0.197,1.256,3.115,2.827,4.568,chat,none,,"Tast, tast, tast...","Nie rozumiem tego, co mówisz."
+2026-12-15T16:40:13,192.168.0.151,1.41,0.014,,,,,empty,,,,
+2026-12-15T16:40:21,192.168.0.151,4.38,0.219,1.22,3.309,2.856,4.748,chat,none,,co kalwiek,"Oczywiście, o czym chcesz rozmawiać?"
+2026-12-15T16:40:41,192.168.0.151,3.9,0.175,1.238,2.718,2.355,4.132,chat,none,,jeszcze raz test,Chętnie wykonam ten test jeszcze raz.
