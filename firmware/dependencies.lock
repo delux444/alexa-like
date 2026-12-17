@@ -95,7 +95,7 @@ dependencies:
     - esp32h4
     version: 1.0.2
   espressif/esp_websocket_client:
-    component_hash: dc00233af846f3a744ada283a300e0d586040aadc3ee67361645ecdce4523672
+    component_hash: 5a1afd42ebf82269a50245fcc163c69e1b71b3c9d920836d8ddcc47cbadac398
     dependencies:
     - name: idf
       require: private
@@ -103,7 +103,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 1.8.0
+    version: 1.9.0
   espressif/led_strip:
     component_hash: 027f68f2b57b0dca1d68dff6cc1139d9093825aa808c2bc3ca42bb2ce530fce9
     dependencies:
@@ -114,15 +114,43 @@ dependencies:
       registry_url: https://components.espressif.com/
       type: service
     version: 3.1.1
+  espressif/mdns:
+    component_hash: b45092fd24df8389889e42e2c23aa9490bd4edf763cf912f3db8a4047733da4d
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.16.0
   idf:
     source:
       type: idf
     version: 6.1.1
+  michmich/esp-idf-wifi-provisioner:
+    component_hash: ec874568e28b4b8c86f2e050d9123eca552b5023071eb7171f980e3d1b93b4fc
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32
+    - esp32s2
+    - esp32s3
+    - esp32c3
+    - esp32c6
+    version: 0.5.0
 direct_dependencies:
 - espressif/esp-sr
 - espressif/esp_websocket_client
 - espressif/led_strip
+- espressif/mdns
 - idf
-manifest_hash: 51044358df3f17977f7608306723efed33eff2cf5ae500275b20af11241628d5
+- michmich/esp-idf-wifi-provisioner
+manifest_hash: c511dc6e82492cae6b3848b999486ca5083da0366ad38caefc7a3c5cf487d947
 target: esp32s3
 version: 3.0.0

@@ -16,4 +16,6 @@ dependencies:
   #   public: true
   espressif/led_strip: '*'
   espressif/esp-sr: '*'
-  espressif/esp_websocket_client: '*'
+  espressif/esp_websocket_client: '^1.9.0'
+  michmich/esp-idf-wifi-provisioner: '*'
+  espressif/mdns: '*'
