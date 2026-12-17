@@ -12,112 +12,98 @@ x-gpu-deploy: &gpu-deploy
           capabilities: [gpu]
 
 services:
-  speech-to-text:
+
+  stt:
     image: ${STT_WHISPER_IMAGE}
-    container_name: whisper
+    container_name: hestia-whisper
     ports: ["${STT_WHISPER_PORT}:8080"]
     volumes:
       - ${STT_WHISPER_MODEL_PATH}:/models
     entrypoint: "whisper-server"
-    # można dodać --prompt
     command: >
       --host 0.0.0.0
       -m /models/${STT_WHISPER_MODEL}
       --threads 8
-      --language pl
+      --language ${STT_LANGUAGE}
       --vad
       --vad-model /models/${STT_WHISPER_VAD_MODEL}
     deploy:
-          <<: *gpu-deploy
+      <<: *gpu-deploy
 
-    
-  llm-server:
+  llm:
     image: ${LLM_SERVER_IMAGE}
-    container_name: llamacpp
+    container_name: hestia-llm
     ports: ["${LLM_SERVER_PORT}:8080"]
     volumes:
       - ${LLM_SERVER_MODELS_PATH}:/models
-    
     command: >
       --host 0.0.0.0
       --port 8080
       --threads 8
-      --models-max 1
       --models-dir /models
       --models-preset /models/models.ini
       --jinja
     deploy:
       <<: *gpu-deploy
 
-  text-to-speech:
+  tts:
     build:
-      context: ./text_to_speech
+      context: ${TTS_MODEL_PATH}
       dockerfile: Dockerfile.piper-http
-    container_name: piper-http
-    ports: ["${TTS_PIPER_PORT}:8080"]
+    container_name: hestia-piper
+    ports: ["${TTS_PORT}:8080"]
     volumes:
-      - ${TTS_PIPER_MODEL_PATH}:/config
-    deploy:
-      restart_policy:
-        condition: on-failure
-        delay: 30s
-        max_attempts: 3
-        window: 120s
-  
-  mqtt-broker:
-    image: eclipse-mosquitto:latest
-    container_name: mosquitto-eclipse
-    ports: ["${MQTT_BROKER_PORT}:1883"]
-    volumes:
-      - ${MQTT_BROKER_CONF_PATH}:/mosquitto/config
-      - ${MQTT_BROKER_DATA_PATH}:/mosquitto/data
-      - ${MQTT_BROKER_LOG_PATH}:/mosquitto/log
-    deploy:
-      restart_policy:
-        condition: on-failure
-        delay: 30s
-        max_attempts: 3
-        window: 120s
+      - ${TTS_MODEL_PATH}:/config
+    restart: unless-stopped
 
-  intent-handler:
-    image: nodered/node-red:latest
-    container_name: nodered
-    ports: ["${INTENT_HANDLER_PORT}:1880"]
+  broker:
+    image: ${BROKER_IMAGE}
+    container_name: hestia-broker
+    ports: ["${BROKER_PORT}:1883"]
     volumes:
-      - ${INTENT_HANDLER_PATH}:/data
-    deploy:
-      restart_policy:
-        condition: on-failure
-        delay: 30s
-        max_attempts: 3
-        window: 120s
-  
-  # Paste this under `services:` in docker-compose.yml (next to the other services).
-  voice-server:
-    build:
-      context: ./voice_server
+      - ${BROKER_CONF_PATH}:/mosquitto/config
+      - ${BROKER_DATA_PATH}:/mosquitto/data
+      - ${BROKER_LOG_PATH}:/mosquitto/log
+    restart: unless-stopped
+
+  intent:
+    image: ${INTENT_IMAGE}
+    container_name: hestia-nodered
+    ports: ["${INTENT_PORT}:1880"]
+    volumes:
+      - ${INTENT_PATH}:/data
+    restart: unless-stopped
+
+  server:
+    build: ./serve
     container_name: hestia-server
-    ports: ["${VOICE_SERVER_PORT}:8765"]
+    ports: ["${SERVER_PORT}:8765"]
     environment:
       TZ: Europe/Warsaw
-      # inside the compose network: service name + the container's own port
-      WHISPER_URL: http://speech-to-text:8080/inference
-      LLM_URL: http://llm-server:8080/v1/chat/completions
-      TTS_URL: http://text-to-speech:8080/synthesize
-      MQTT_HOST: mqtt-broker
+      WHISPER_URL: http://stt:8080/inference
+      LLM_URL: http://llm:8080/v1/chat/completions
+      TTS_URL: http://tts:8080/synthesize
+      MQTT_HOST: broker
       MQTT_PORT: "1883"
-      LLM_MODEL: ${LLM_MODEL}
-      METRICS_FILE: /data/metrics.csv
+      MQTT_INTENT_TOPIC: ${MQTT_INTENT_TOPIC:?}
+      ASSISTANT_NAME: ${ASSISTANT_NAME:?}
+      STT_LANGUAGE: ${STT_LANGUAGE:?}
+      LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:?}
+      LLM_INTENT_MODEL: ${LLM_INTENT_MODEL:?}
+      TTS_LENGTH_SCALE: ${TTS_LENGTH_SCALE:?}
     volumes:
-      - ${VOICE_SERVER_DATA_PATH}:/data
+      - ${SERVER_DATA_PATH}:/data
     depends_on:
-      - speech-to-text
-      - llm-server
-      - text-to-speech
-      - mqtt-broker
-    deploy:
-      restart_policy:
-        condition: on-failure
-        delay: 30s
-        max_attempts: 3
-        window: 120s
+      - stt
+      - llm
+      - tts
+      - broker
+    restart: unless-stopped
+
+  mdns:
+    build: ./mdns
+    container_name: hestia-mdns
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      VOICE_SERVER_PORT: ${SERVER_PORT}

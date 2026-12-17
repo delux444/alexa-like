@@ -1,3 +1,4 @@
 server/speech_to_text/ggml-large-v3-turbo-q8_0.bin filter=lfs diff=lfs merge=lfs -text
 server/speech_to_text/ggml-silero-v6.2.0.bin filter=lfs diff=lfs merge=lfs -text
 server/text_to_speech/pl_PL-gosia-medium.onnx filter=lfs diff=lfs merge=lfs -text
+server/llm/Qwen3-0.6B-Q8_0.gguf filter=lfs diff=lfs merge=lfs -text
