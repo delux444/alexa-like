@@ -61,7 +61,7 @@ Wymagania: Docker z Compose, sterowniki NVIDIA, [NVIDIA Container Toolkit](https
 ```bash
 git lfs install
 git clone https://github.com/delux444/alexa-like.git
-cd alexa-like/server
+cd hestia/server
 
 # modele LLM (ok. 4,8 GB), nie ma ich w repozytorium
 python -m venv .venv
