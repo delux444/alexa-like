@@ -66,7 +66,7 @@ cd alexa-like/server
 # modele LLM (ok. 4,8 GB), nie ma ich w repozytorium
 pip install -U huggingface_hub
 hf download Qwen/Qwen3-0.6B-GGUF Qwen3-0.6B-Q8_0.gguf --local-dir llm
-hf download mradermacher/Bielik-11B-v2.2-Instruct-GGUF Bielik-11B-v2.2-Instruct.Q2_K.gguf --local-dir llm
+hf download hf://speakleash/Bielik-Minitron-7B-v3.0-Instruct-GGUF/minitron-Bielik-7B-v3.0-Instruct-GGUF.Q4_K_M.gguf --local-dir llm
 
 docker compose up -d --build
 docker compose logs -f server
