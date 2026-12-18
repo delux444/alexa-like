@@ -64,6 +64,8 @@ git clone https://github.com/delux444/alexa-like.git
 cd alexa-like/server
 
 # modele LLM (ok. 4,8 GB), nie ma ich w repozytorium
+python -m venv .venv
+source .venv/bin/activate
 pip install -U huggingface_hub
 hf download Qwen/Qwen3-0.6B-GGUF Qwen3-0.6B-Q8_0.gguf --local-dir llm
 hf download hf://speakleash/Bielik-Minitron-7B-v3.0-Instruct-GGUF/minitron-Bielik-7B-v3.0-Instruct-GGUF.Q4_K_M.gguf --local-dir llm
