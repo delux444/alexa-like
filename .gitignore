@@ -2,15 +2,15 @@
 .directory
 
 *.bin
-!server/speech_to_text/ggml-large-v3-turbo-q8_0.bin
-!server/speech_to_text/ggml-silero-v6.2.0.bin
+!server/stt/ggml-large-v3-turbo-q8_0.bin
+!server/stt/ggml-silero-v6.2.0.bin
 
 *.onnx
-!server/text_to_speech/pl_PL-gosia-medium.onnx
+!server/tts/pl_PL-gosia-medium.onnx
 
 *.json
-!server/text_to_speech/pl_PL-gosia-medium.onnx.json
-!server/text_to_speech/voices.json
+!server/tts/pl_PL-gosia-medium.onnx.json
+!server/tts/voices.json
 
 .devcontainer
 *.gguf
